@@ -1,3 +1,4 @@
+// UPDATED - Header.jsx
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown } from 'lucide-react';
@@ -5,8 +6,21 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const navItems = [
   { name: 'home', path: '/' },
+  { name: 'platform', path: '/platform' },
   {
-    name: 'company',
+    name: 'modules',
+    path: '#',
+    dropdown: [
+      { label: 'AI & ML Engine', path: '/services/ai-ml' },
+      { label: 'RPA Workforce', path: '/services/rpa' },
+      { label: 'Application Layer', path: '/services/app-dev' },
+      { label: 'Mobile Interface', path: '/services/mobile' },
+      { label: 'Data Intelligence', path: '/services/analytics' },
+      { label: 'ETL Pipeline', path: '/services/etl' },
+    ]
+  },
+  {
+    name: 'about',
     path: '#',
     dropdown: [
       { label: 'About Us', path: '/about' },
@@ -14,26 +28,7 @@ const navItems = [
       { label: 'FAQ', path: '/faq' }
     ]
   },
-  
-  {
-    name: 'services',
-    path: '#',
-    dropdown: [
-      { label: 'Advanced AI and ML Solutions', path: '/services/ai-ml' },
-      { label: 'Robotic Process Automation (RPA)', path: '/services/rpa' },
-      { label: 'Application Development', path: '/services/app-dev' },
-      { label: 'Mobile App Development', path: '/services/mobile' },
-      { label: 'Data Analytics and Insights', path: '/services/analytics' },
-      { label: 'ETL (Extract, Transform, Load)', path: '/services/etl' },
-    ]
-  },
-  {
-    name: 'on demand solutions',
-    path: '/ondemand',
-   
-  },
-  { name: 'career', path: '/career' },
-  { name: 'reach us', path: '/reach-us' }
+  { name: 'join waitlist', path: '/early-access' }
 ];
 
 const Header = () => {

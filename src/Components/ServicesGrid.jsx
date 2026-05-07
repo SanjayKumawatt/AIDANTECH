@@ -1,3 +1,4 @@
+// UPDATED - ServicesGrid.jsx
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
@@ -6,44 +7,44 @@ import { Link } from 'react-router-dom';
 const services = [
   {
     number: '01',
-    title: 'Advanced AI & ML Solutions',
-    description: 'Engineering intelligent systems designed to automate complex reasoning and optimize operational decision-making at scale.',
-    tagline: 'Elevating intelligence, powering decisions',
+    title: 'AI & ML Engine',
+    description: 'The cognitive core of the platform. Continuously processes historical and real-time operational data to automate complex reasoning, predict bottlenecks, and execute intelligent, autonomous decision-making at scale.',
+    tagline: 'Predictive Cognitive Core',
     path: '/services/ai-ml'
   },
   {
     number: '02',
-    title: 'Robotic Process Automation (RPA)',
-    description: 'Architecting digital workforces aimed at eliminating repetitive tasks and streamlining enterprise workflows for maximum output.',
-    tagline: 'Designed to unlock efficiency',
+    title: 'RPA Workforce',
+    description: 'A scalable fleet of background automation scripts that seamlessly interact with legacy systems and third-party APIs. Eliminates manual data entry and executes repetitive, high-volume tasks with zero error.',
+    tagline: 'Autonomous Task Execution',
     path: '/services/rpa'
   },
   {
     number: '03',
-    title: 'Application Development',
-    description: 'Crafting robust, cloud-native web applications engineered for high performance, security, and seamless user experiences.',
-    tagline: "Built for tomorrow's users",
+    title: 'Application Layer',
+    description: 'A highly customizable, cloud-native operational dashboard. Provides your team with secure, role-based access to manage workflows, monitor system health, and interface with the underlying automation engines.',
+    tagline: 'Centralized Control Hub',
     path: '/services/app-dev'
   },
   {
     number: '04',
-    title: 'Mobile App Development',
-    description: 'Developing intuitive, cross-platform mobile ecosystems focused on deep engagement and frictionless accessibility.',
-    tagline: "Tomorrow's apps, being built today",
+    title: 'Mobile Interface',
+    description: 'Full platform accessibility from any device. A frictionless cross-platform mobile ecosystem that allows your management team to approve workflows, track data pipelines, and monitor AI insights on the go.',
+    tagline: 'On-The-Go Operations',
     path: '/services/mobile'
   },
   {
     number: '05',
-    title: 'Data Analytics & Insights',
-    description: 'Building robust data infrastructures to process massive datasets and reveal actionable business patterns for future growth.',
-    tagline: 'Turning data into direction',
+    title: 'Data Intelligence',
+    description: 'Transforms fragmented data sets into unified, actionable visualization boards. By processing massive operational inputs, this module reveals hidden business patterns and suggests immediate optimization strategies.',
+    tagline: 'Actionable Business Metrics',
     path: '/services/analytics'
   },
   {
     number: '06',
-    title: 'ETL (Extract, Transform, Load)',
-    description: 'Designing secure, high-throughput data migration pipelines to ensure structural integrity across disparate platforms.',
-    tagline: 'Your data pipeline, reimagined',
+    title: 'ETL Pipeline',
+    description: 'The foundational data ingestion module. Secure, high-throughput architecture that automatically extracts information from your isolated CRMs, cleanses the structural formats, and loads it into the AIDAN central nervous system.',
+    tagline: 'Automated Data Sync',
     path: '/services/etl'
   }
 ];
@@ -84,7 +85,7 @@ const ServicesGrid = () => {
             transition={{ duration: 0.5 }}
             className="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight mb-4"
           >
-            What We Are Building
+            Platform Modules
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
@@ -93,7 +94,7 @@ const ServicesGrid = () => {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-lg text-gray-600 font-medium"
           >
-            Developing scalable foundations for the next generation of digital enterprise.
+            AIDAN is composed of six deeply integrated modules. Powerful as standalone components, transformative when unified into a single operational brain.
           </motion.p>
         </div>
 

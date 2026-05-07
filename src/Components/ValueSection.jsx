@@ -143,33 +143,7 @@ const ValuesSection = () => {
         </div>
 
         {/* PART B: Honest Startup Statement Card (Replacing Testimonial) */}
-        <motion.div 
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="w-full rounded-3xl overflow-hidden relative"
-        >
-          {/* Card Background - Rose to Purple Gradient (Matte) */}
-          <div className="absolute inset-0 bg-gradient-to-r from-rose-50 to-purple-50 z-0"></div>
-          
-          {/* Subtle grid pattern overlay for texture without shine */}
-          <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:16px_16px] z-10"></div>
-
-          <div className="relative z-20 px-6 py-16 md:py-24 max-w-4xl mx-auto text-center">
-            {/* Minimalist Accent Line */}
-            <div className="w-12 h-1 bg-[#E8363A] mx-auto mb-10 rounded-full"></div>
-            
-            <h4 className="text-2xl md:text-4xl lg:text-5xl font-black text-gray-900 leading-[1.3] tracking-tight mb-8">
-              "We are not here to overpromise. We are here to build technology that genuinely works for the businesses that need it most."
-            </h4>
-            
-            <p className="text-sm md:text-base font-bold text-gray-500 uppercase tracking-[0.2em]">
-              - The AIDANTECH Team
-            </p>
-          </div>
-        </motion.div>
-
+        
       </div>
     </section>
   );

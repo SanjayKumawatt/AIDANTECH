@@ -12,6 +12,8 @@ import OnDemandOverview from './Pages/OnDemandOverview'
 import Career from './Pages/Career'
 import ReachUs from './Pages/ReachUs'
 import LegalPage from './Pages/Legal'
+import Platform from './Pages/Platform'
+import EarlyAccess from './Pages/ReachUs'
 
 const App = () => {
 
@@ -28,6 +30,10 @@ const App = () => {
         {
           path:"/about",
           element:<AboutUs/>
+        },
+        {
+          path:"/platform",
+          element:<Platform/>
         },
         {
           path:"/why-choose-us",
@@ -50,12 +56,12 @@ const App = () => {
           element:<OnDemandOverview/>
         },
         {
-          path:"/career",
-          element:<Career/>
+          // path:"/career",
+          // element:<Career/>
         },
         {
-          path:"/reach-us",
-          element:<ReachUs/>
+          path:"/early-access",
+          element:<EarlyAccess/>
         },
         {
           path:"/legal",

@@ -1,9 +1,11 @@
+// WhyChooseUs.jsx - Why Choose AIDAN Page
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Target, Eye, TrendingUp, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, XCircle, Layers, Cpu, Cloud, Unlock, Star, MapPin, Building2, AppWindow, Activity, Rocket } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const WhyChooseUs = () => {
-  // Framer motion variants for clean, matte animations
+  // Framer motion variants mapped exactly from the existing design system
   const fadeUpVariant = {
     hidden: { opacity: 0, y: 40 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } }
@@ -13,149 +15,241 @@ const WhyChooseUs = () => {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.15 }
+      transition: { staggerChildren: 0.2 }
     }
   };
 
+  const comparisonData = [
+    {
+      traditional: "10–20 disconnected SaaS subscriptions",
+      aidan: "One unified platform for all operations"
+    },
+    {
+      traditional: "Manual data entry between systems",
+      aidan: "Automated data flow across every module"
+    },
+    {
+      traditional: "Decisions made on incomplete data",
+      aidan: "Real-time unified dashboard - full picture always"
+    },
+    {
+      traditional: "AI as a separate, bolted-on tool",
+      aidan: "AI embedded directly into every workflow"
+    },
+    {
+      traditional: "High integration cost and complexity",
+      aidan: "Pre-built connectors - plug in and operate"
+    },
+    {
+      traditional: "Grows more expensive as you scale",
+      aidan: "Built to scale with you - cost-efficiently"
+    }
+  ];
+
   return (
-    <div className="w-full bg-white font-sans text-gray-900 pt-24 pb-0">
+    <div className="w-full bg-white font-sans text-gray-900 pt-24 pb-20">
       
-      {/* SECTION 1: Opening & Honest Approach */}
-      <section className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24">
-        <div className="flex flex-col lg:flex-row gap-16 items-center">
+      {/* SECTION 1: Hero */}
+      <section className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-32 text-center flex flex-col items-center">
+        <motion.div 
+          initial="hidden" 
+          whileInView="visible" 
+          viewport={{ once: true, margin: "-100px" }}
+          variants={fadeUpVariant}
+          className="max-w-4xl flex flex-col items-center"
+        >
+          <span className="text-sm font-bold text-[#E8363A] tracking-widest uppercase block mb-6">
+            Why AIDAN
+          </span>
           
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-black leading-[1.1] tracking-tight mb-8">
+            Not Another Tool. <br className="hidden md:block" />
+            <span className="text-[#E8363A]">A Better Way to Operate.</span>
+          </h1>
+          
+          <p className="text-lg md:text-xl text-gray-600 font-medium leading-relaxed max-w-3xl mb-10">
+            Most businesses don't need more software. They need their existing operations to finally work together. AIDAN is built to be the last operational platform a growing business will ever need.
+          </p>
+        </motion.div>
+      </section>
+
+      {/* SECTION 2: AIDAN vs Traditional Approach */}
+      <section className="w-full bg-gray-50 border-y border-gray-100 py-24 mb-32">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
             initial="hidden" 
             whileInView="visible" 
-            viewport={{ once: true, margin: "-100px" }}
-            variants={fadeUpVariant}
-            className="flex-1 max-w-2xl"
-          >
-            {/* Provocative Question Heading */}
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black leading-[1.15] tracking-tight mb-8">
-              What makes a technology partner <br className="hidden lg:block" />
-              <span className="text-[#E8363A]">worth trusting?</span>
-            </h1>
-            
-            {/* Honest Answer & Approach */}
-            <div className="space-y-6 text-lg md:text-xl text-gray-600 font-medium leading-relaxed">
-              <p>
-                It is not about parading a list of generic features or making exaggerated claims about decades of experience. Trust is built on transparency, deep contextual understanding, and an unwavering commitment to your specific operational reality.
-              </p>
-              <p>
-                AIDANTECH is designed from the ground up to be the partner that growing businesses actually need. We are building technology systems that prioritize clarity over complexity, ensuring that every line of code we write translates directly into measurable business value for your team.
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Premium Matte Image */}
-          <motion.div 
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="flex-1 w-full"
+            variants={fadeUpVariant}
+            className="text-center max-w-3xl mx-auto mb-16"
           >
-            <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden bg-gray-100 border border-gray-200">
-              {/* Soft overlay to maintain matte aesthetic */}
-              <div className="absolute inset-0 bg-gray-900/10 mix-blend-multiply z-10"></div>
-              <img 
-                src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
-                alt="AIDANTECH Team Collaboration" 
-                className="absolute inset-0 w-full h-full object-cover z-0 grayscale-[15%]"
-              />
-            </div>
+            <span className="text-sm font-bold text-[#E8363A] tracking-widest uppercase block mb-4">
+              The Difference
+            </span>
+            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900">
+              Why AIDAN Over Stitching Tools Together?
+            </h2>
           </motion.div>
 
+          <motion.div 
+            initial="hidden" 
+            whileInView="visible" 
+            viewport={{ once: true, margin: "-50px" }}
+            variants={fadeUpVariant}
+            className="max-w-5xl mx-auto bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-sm"
+          >
+            {/* Table Header */}
+            <div className="grid grid-cols-2 bg-gray-100 border-b border-gray-200">
+              <div className="p-6 text-center md:text-left md:pl-10">
+                <h3 className="text-lg font-bold text-gray-500 uppercase tracking-wider">Traditional Tool Stack</h3>
+              </div>
+              <div className="p-6 text-center md:text-left md:pl-10 bg-rose-50/50 border-l border-gray-200">
+                <h3 className="text-lg font-bold text-[#E8363A] uppercase tracking-wider">AIDAN Platform</h3>
+              </div>
+            </div>
+
+            {/* Table Rows */}
+            <div className="divide-y divide-gray-100">
+              {comparisonData.map((row, index) => (
+                <div key={index} className="grid grid-cols-2 group hover:bg-gray-50/50 transition-colors">
+                  <div className="p-6 md:pl-10 flex items-start gap-4">
+                    <XCircle className="w-5 h-5 text-gray-400 shrink-0 mt-0.5 hidden sm:block" />
+                    <p className="text-gray-600 font-medium text-sm md:text-base">{row.traditional}</p>
+                  </div>
+                  <div className="p-6 md:pl-10 flex items-start gap-4 bg-rose-50/30 border-l border-gray-100 group-hover:bg-rose-50/60 transition-colors">
+                    <CheckCircle2 className="w-5 h-5 text-[#E8363A] shrink-0 mt-0.5 hidden sm:block" />
+                    <p className="text-gray-900 font-bold text-sm md:text-base">{row.aidan}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* SECTION 2: 4 Reason Cards (2x2 Grid) */}
-      <section className="w-full bg-white mb-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* SECTION 3: Core Advantages */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-32">
+        <motion.div 
+          initial="hidden" 
+          whileInView="visible" 
+          viewport={{ once: true }}
+          variants={fadeUpVariant}
+          className="text-center max-w-3xl mx-auto mb-16"
+        >
+          <span className="text-sm font-bold text-[#E8363A] tracking-widest uppercase block mb-4">
+            Our Advantages
+          </span>
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900">
+            Six Reasons Teams Choose AIDAN.
+          </h2>
+        </motion.div>
+
         <motion.div 
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {/* Card 1: Context */}
-          <motion.div variants={fadeUpVariant} className="group p-10 bg-rose-50/40 border border-rose-100 rounded-2xl hover:border-[#E8363A] transition-all duration-300 hover:-translate-y-2">
-            <div className="w-14 h-14 bg-white border border-rose-200 rounded-full flex items-center justify-center mb-6 group-hover:bg-[#E8363A] transition-colors duration-300">
-              <Target className="w-6 h-6 text-[#E8363A] group-hover:text-white transition-colors duration-300" />
-            </div>
-            <h3 className="text-2xl font-extrabold text-gray-900 mb-4">We Build for Your Context</h3>
-            <p className="text-gray-600 leading-relaxed text-base font-medium">
-              We do not believe in forcing generic, one-size-fits-all solutions onto unique businesses. Our architecture is designed entirely around your specific operational bottlenecks, ensuring the technology actively serves your distinct growth model.
-            </p>
-          </motion.div>
-
-          {/* Card 2: Transparency */}
-          <motion.div variants={fadeUpVariant} className="group p-10 bg-rose-50/40 border border-rose-100 rounded-2xl hover:border-[#E8363A] transition-all duration-300 hover:-translate-y-2">
-            <div className="w-14 h-14 bg-white border border-rose-200 rounded-full flex items-center justify-center mb-6 group-hover:bg-[#E8363A] transition-colors duration-300">
-              <Eye className="w-6 h-6 text-[#E8363A] group-hover:text-white transition-colors duration-300" />
-            </div>
-            <h3 className="text-2xl font-extrabold text-gray-900 mb-4">Transparent by Default</h3>
-            <p className="text-gray-600 leading-relaxed text-base font-medium">
-              There will be no hidden scopes, no surprise costs, and no technical jargon used to mask delays. We are building a communication pipeline that ensures complete clarity at every stage of the development lifecycle.
-            </p>
-          </motion.div>
-
-          {/* Card 3: Scalability */}
-          <motion.div variants={fadeUpVariant} className="group p-10 bg-rose-50/40 border border-rose-100 rounded-2xl hover:border-[#E8363A] transition-all duration-300 hover:-translate-y-2">
-            <div className="w-14 h-14 bg-white border border-rose-200 rounded-full flex items-center justify-center mb-6 group-hover:bg-[#E8363A] transition-colors duration-300">
-              <TrendingUp className="w-6 h-6 text-[#E8363A] group-hover:text-white transition-colors duration-300" />
-            </div>
-            <h3 className="text-2xl font-extrabold text-gray-900 mb-4">Technology That Scales</h3>
-            <p className="text-gray-600 leading-relaxed text-base font-medium">
-              We are not just solving today's immediate problems. Our systems are actively built to absorb increased loads, integrate with future platforms, and grow seamlessly alongside your most ambitious business targets.
-            </p>
-          </motion.div>
-
-          {/* Card 4: Accountability */}
-          <motion.div variants={fadeUpVariant} className="group p-10 bg-rose-50/40 border border-rose-100 rounded-2xl hover:border-[#E8363A] transition-all duration-300 hover:-translate-y-2">
-            <div className="w-14 h-14 bg-white border border-rose-200 rounded-full flex items-center justify-center mb-6 group-hover:bg-[#E8363A] transition-colors duration-300">
-              <ShieldCheck className="w-6 h-6 text-[#E8363A] group-hover:text-white transition-colors duration-300" />
-            </div>
-            <h3 className="text-2xl font-extrabold text-gray-900 mb-4">A Team That Stays Accountable</h3>
-            <p className="text-gray-600 leading-relaxed text-base font-medium">
-              We take ownership of outcomes, not just task completion. If a solution does not drive the intended efficiency or revenue optimization, we consider our engineering incomplete. We stand by the architecture we deploy.
-            </p>
-          </motion.div>
+          {[
+            { title: "Unified by Design", icon: <Layers />, body: "AIDAN is not an integration layer - it is a platform designed from the ground up for every module to work as one coherent system." },
+            { title: "AI-Native, Not AI-Added", icon: <Cpu />, body: "Artificial intelligence is embedded into every workflow layer - not offered as an optional add-on after the fact." },
+            { title: "Cloud-Native Infrastructure", icon: <Cloud />, body: "Built entirely on scalable cloud infrastructure - elastic, fault-tolerant, and globally accessible from day one." },
+            { title: "No Long-Term Lock-In", icon: <Unlock />, body: "Flexible engagement model with zero forced long-term commitments - grow at your own pace and scale modules as needed." },
+            { title: "Early Access Advantage", icon: <Star />, body: "Early access partners directly influence the roadmap - getting features built around their real operational needs, not generic assumptions." },
+            { title: "Built for Indian SMBs", icon: <MapPin />, body: "AIDAN is designed with the operational realities of Indian SMBs and SaaS teams in mind - practical, affordable, and built to scale locally and globally." }
+          ].map((adv, index) => (
+            <motion.div key={index} variants={fadeUpVariant} className="border border-gray-200 bg-white rounded-2xl p-8 hover:border-[#E8363A] transition-colors">
+              <div className="w-12 h-12 bg-rose-50 border border-rose-100 rounded-full flex items-center justify-center mb-6">
+                <div className="w-6 h-6 text-[#E8363A]">{adv.icon}</div>
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">{adv.title}</h3>
+              <p className="text-gray-600 leading-relaxed text-sm font-medium">
+                {adv.body}
+              </p>
+            </motion.div>
+          ))}
         </motion.div>
       </section>
 
-      {/* SECTION 3: Honest Differentiator Statement (Full Width Band) */}
-      <motion.section 
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1 }}
-        className="w-full bg-rose-50 py-24 border-y border-rose-100 relative overflow-hidden"
-      >
-        {/* Subtle Matte Background Image */}
-        <div className="absolute inset-0 z-0 opacity-[0.05] grayscale mix-blend-multiply">
-           <img 
-              src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&auto=format&fit=crop" 
-              alt="Technology Background" 
-              className="w-full h-full object-cover"
-            />
-        </div>
+      {/* SECTION 4: Who AIDAN Is For */}
+      <section className="w-full bg-gray-900 border-y border-gray-800 py-24 mb-32 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div 
+            initial="hidden" 
+            whileInView="visible" 
+            viewport={{ once: true }}
+            variants={fadeUpVariant}
+            className="text-center max-w-3xl mx-auto mb-16"
+          >
+            <span className="text-sm font-bold text-[#E8363A] tracking-widest uppercase block mb-4">
+              Who It's For
+            </span>
+            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+              Built for Teams Like Yours.
+            </h2>
+          </motion.div>
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          {/* Small red accent line */}
-          <div className="w-12 h-1.5 bg-[#E8363A] mx-auto mb-10 rounded-full"></div>
-          
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 mb-8 leading-[1.15] tracking-tight">
-            We are a new company. <br />
-            <span className="text-gray-400">We will not pretend otherwise.</span>
-          </h2>
-          
-          <p className="text-xl md:text-2xl text-gray-700 font-medium leading-relaxed mt-6">
-            We don't rely on a fabricated history to earn your business. What we bring is a clear-eyed understanding of what businesses desperately need from technology today-and the uncompromising commitment to build exactly that.
-          </p>
+          <motion.div 
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            className="grid grid-cols-1 md:grid-cols-2 gap-6"
+          >
+            {[
+              { title: "Growing SMBs", icon: <Building2 />, body: "Businesses frustrated by the cost and complexity of managing 10+ SaaS tools and the manual overhead that comes with them." },
+              { title: "SaaS Companies", icon: <AppWindow />, body: "Teams that want to embed unified operational tooling into their own workflows without building internal infrastructure from scratch." },
+              { title: "Ops-Heavy Teams", icon: <Activity />, body: "Operations leaders looking to eliminate manual processes and build scalable systems that work without constant maintenance." },
+              { title: "Founders Scaling Fast", icon: <Rocket />, body: "Early-stage founders who want operational infrastructure that grows with them - not one they will outgrow in six months." }
+            ].map((target, index) => (
+              <motion.div key={index} variants={fadeUpVariant} className="bg-gray-800 border border-gray-700 rounded-2xl p-8 hover:border-gray-500 transition-colors">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="w-12 h-12 bg-gray-700 rounded-xl flex items-center justify-center shrink-0">
+                    <div className="w-6 h-6 text-gray-300">{target.icon}</div>
+                  </div>
+                  <h3 className="text-xl font-bold text-white">{target.title}</h3>
+                </div>
+                <p className="text-gray-400 leading-relaxed text-base font-medium">
+                  {target.body}
+                </p>
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
-      </motion.section>
+      </section>
+
+      {/* SECTION 5: CTA */}
+      <section className="w-full">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div 
+            initial="hidden" 
+            whileInView="visible" 
+            viewport={{ once: true }}
+            variants={fadeUpVariant}
+            className="bg-rose-50/50 border border-rose-100 rounded-3xl p-10 md:p-16"
+          >
+            <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 mb-6 tracking-tight">
+              See AIDAN in Action Before Anyone Else.
+            </h2>
+            <p className="text-gray-600 text-lg mb-10 font-medium">
+              We are onboarding a select group of early access partners right now. Apply and get direct product influence, priority onboarding, and early adopter pricing.
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center gap-4">
+              <Link to="/early-access">
+                <button className="bg-[#E8363A] hover:bg-[#c92e31] text-white px-8 py-4 rounded-full font-bold transition-colors inline-flex items-center justify-center gap-2 w-full sm:w-auto">
+                  Apply for Early Access <ArrowUpRight className="w-5 h-5" />
+                </button>
+              </Link>
+              <Link to="/platform">
+                <button className="bg-white border border-gray-300 hover:bg-gray-50 text-gray-900 px-8 py-4 rounded-full font-bold transition-colors w-full sm:w-auto">
+                  Explore the Platform
+                </button>
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
 
     </div>
   );

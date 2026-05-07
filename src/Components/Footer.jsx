@@ -49,7 +49,7 @@ const Footer = () => {
             <span className="text-gray-300">•</span>
             <Link to="/about" className="hover:text-[#E8363A] transition-colors duration-200">about</Link>
             <span className="text-gray-300">•</span>
-            <Link to="/services" className="hover:text-[#E8363A] transition-colors duration-200">services</Link>
+            <Link to="/platform" className="hover:text-[#E8363A] transition-colors duration-200">platform</Link>
           </div>
 
           {/* Right: Legal & Privacy (Footer Only) */}

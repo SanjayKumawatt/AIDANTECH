@@ -1,3 +1,4 @@
+// UPDATED - Hero.jsx
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
@@ -16,35 +17,24 @@ const Hero = () => {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="flex-1 flex flex-col items-start"
         >
-          {/* Pill Badge */}
-          <motion.div 
-            animate={{ opacity: [0.8, 1, 0.8] }}
-            transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
-            className="flex items-center gap-2 bg-gray-100 px-4 py-1.5 rounded-full mb-8"
-          >
-            <div className="w-1.5 h-1.5 rounded-full bg-gray-500"></div>
-            <span className="text-xs font-semibold text-gray-600 tracking-wider uppercase">
-              Shaping Tomorrow's Technology
-            </span>
-          </motion.div>
-
+          
           {/* Main Heading */}
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-gray-900 leading-[1.1] tracking-tight mb-10">
-            Where Intelligence  
+            The Intelligent Automation Platform  
             <span className="bg-gradient-to-r from-[#E8363A] to-[#9B59B6] bg-clip-text text-transparent">
-              <span> </span> Meets Innovation
+              <span> </span> for Modern Business
             </span>
           </h1>
 
           {/* CTA Button - Matte, No Glow, Outline + Black Circle with ArrowUpRight */}
-          <Link to="/reach-us">
+          <Link to="/early-access">
             <motion.button 
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="group flex items-center justify-between gap-5 px-2 py-2 pl-6 border border-gray-300 rounded-full bg-white hover:bg-gray-50 transition-colors"
             >
               <span className="text-base font-semibold text-gray-800">
-                Discover What We're Building
+                Request Early Access
               </span>
               <div className="flex items-center justify-center w-10 h-10 bg-gray-900 rounded-full text-white group-hover:bg-black transition-colors">
                 <ArrowUpRight className="w-5 h-5" />
@@ -63,7 +53,7 @@ const Hero = () => {
           {/* Right Paragraph - Forward Looking, Honest Startup Tone */}
           <div className="border-l-2 border-gray-200 pl-6 py-2">
             <p className="text-base md:text-lg text-gray-600 font-medium leading-relaxed">
-              AIDANTECH is actively engineering scalable, intelligent IT infrastructure for the next generation of business. We are building systems to ensure advanced technology is accessible and actionable for every ambitious team ready to grow.
+              AIDAN unifies AI, RPA, analytics, and integrations into one cloud-native operating layer - built for teams ready to scale.
             </p>
           </div>
         </motion.div>

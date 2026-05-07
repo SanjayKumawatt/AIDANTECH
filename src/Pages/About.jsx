@@ -1,230 +1,236 @@
+// About.jsx - AIDANTECH About Page
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Eye, ShieldCheck, Rocket, MapPin, Calendar, Briefcase, Activity } from 'lucide-react';
+import { ArrowUpRight, Target, Lightbulb, CheckCircle2, MapPin, Building, Rocket, Mail, LayoutTemplate, Briefcase, Server, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
-const AboutUs = () => {
-  // Framer motion variants for clean fade-ups
-  const fadeUpVariant = {
-    hidden: { opacity: 0, y: 40 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } }
-  };
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1 }
+  }
+};
 
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2 }
-    }
-  };
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
+};
 
+const About = () => {
   return (
-    <div className="w-full bg-white font-sans text-gray-900 pt-24 pb-20">
+    <div className="w-full bg-white pt-28 pb-16 overflow-hidden">
       
-      {/* SECTION 1: Hero / Opening Observation */}
-      <section className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-32">
-        <motion.div 
-          initial="hidden" 
-          whileInView="visible" 
-          viewport={{ once: true, margin: "-100px" }}
-          variants={fadeUpVariant}
-          className="max-w-4xl"
+      {/* SECTION 1 - Hero */}
+      <section className="relative w-full px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col items-center text-center mb-24">
+        <motion.span 
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-sm font-bold text-[#E8363A] tracking-widest uppercase block mb-6"
         >
-          {/* Bold 2-line observation */}
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-black leading-[1.1] tracking-tight mb-8">
-            Technology is advancing rapidly, yet growing businesses are left grappling with <span className="text-[#E8363A]">fragmented, complex systems.</span>
-          </h1>
-          
-          {/* Forward-looking solution statement */}
-          <p className="text-lg md:text-xl text-gray-600 font-medium leading-relaxed max-w-3xl">
-            AIDANTECH is being built to bridge this critical gap. We are actively engineering intelligent, scalable digital infrastructure designed to make true enterprise-grade technology accessible, actionable, and aligned with your operational reality.
-          </p>
-        </motion.div>
+          Who We Are
+        </motion.span>
+        
+        <motion.h1 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-gray-900 leading-[1.1] tracking-tight mb-8"
+        >
+          Built by Engineers. <br className="hidden md:block" />
+          <span className="text-gray-900">Driven by Purpose.</span>
+        </motion.h1>
 
-        {/* Hero Image - Matte finish overlay */}
-        <motion.div 
-          initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="w-full h-64 md:h-96 mt-16 rounded-3xl overflow-hidden relative bg-gray-100"
+        <motion.p 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="text-lg md:text-xl text-gray-600 font-medium leading-relaxed max-w-3xl mx-auto mb-10"
         >
-          <div className="absolute inset-0 bg-gray-900/10 mix-blend-multiply z-10"></div>
-          <img 
-            src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1400&auto=format&fit=crop" 
-            alt="Modern IT Infrastructure Observation" 
-            className="absolute inset-0 w-full h-full object-cover z-0 grayscale-[20%]"
-          />
-        </motion.div>
+          AIDANTECH is an early-stage, product-focused technology company building AIDAN - a unified business automation platform for modern SMBs and SaaS teams tired of managing fragmented tool stacks.
+        </motion.p>
       </section>
 
-      {/* SECTION 2: The Gap We're Filling */}
-      <section className="w-full bg-gray-50 border-y border-gray-100 py-24 mb-32">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row gap-12 lg:gap-24 items-start">
-            
-            {/* Left: Heading */}
-            <motion.div 
-              initial="hidden" 
-              whileInView="visible" 
-              viewport={{ once: true }}
-              variants={fadeUpVariant}
-              className="flex-1 md:max-w-sm"
-            >
-              <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900">
-                The Problem <br className="hidden md:block" />
-                <span className="text-[#E8363A]">We Saw.</span>
-              </h2>
-            </motion.div>
-
-            {/* Right: Honest Gap Description */}
-            <motion.div 
-              initial="hidden" 
-              whileInView="visible" 
-              viewport={{ once: true }}
-              variants={fadeUpVariant}
-              className="flex-1"
-            >
-              <div className="border-l-2 border-[#E8363A] pl-6 py-1">
-                <p className="text-lg text-gray-700 leading-relaxed font-medium mb-4">
-                  The IT services market is saturated with agencies that prioritize flashy deliverables over actual operational impact. Growing businesses often find themselves trapped between rigid legacy software and overly complex enterprise tools they don't need or understand.
-                </p>
-                <p className="text-lg text-gray-700 leading-relaxed font-medium">
-                  We noticed a distinct lack of honest engineering partners. There is a missing middle layer: technology teams that speak plain business logic and build exclusively for scalability. That is the exact space AIDANTECH is being designed to occupy.
-                </p>
-              </div>
-            </motion.div>
-
+      {/* SECTION 2 - Our Story */}
+      <section className="w-full bg-gray-50 py-24 border-y border-gray-100">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <span className="text-sm font-bold text-[#E8363A] tracking-widest uppercase block mb-4">
+              Our Story
+            </span>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
+              We Built AIDAN Because We Lived the Problem.
+            </h2>
           </div>
+
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="space-y-6 text-lg text-gray-600 font-medium leading-relaxed"
+          >
+            <p>
+              AIDANTECH was founded after observing firsthand how operational complexity compounds as businesses grow. The tools that help a team of ten become obstacles at fifty - and liabilities at two hundred.
+            </p>
+            <p className="border-l-4 border-[#E8363A] pl-5 bg-white p-4 rounded-r-lg shadow-sm">
+              Stitching together CRMs, spreadsheets, project managers, and communication tools creates an invisible tax on every team - paid in lost time, missed context, and decisions made on incomplete data.
+            </p>
+            <p>
+              AIDAN is our answer. We are building the operational backbone that businesses can grow into - not out of.
+            </p>
+          </motion.div>
         </div>
       </section>
 
-      {/* SECTION 3: What We Stand For */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-32">
-        <motion.div 
-          initial="hidden" 
-          whileInView="visible" 
-          viewport={{ once: true }}
-          variants={fadeUpVariant}
-          className="mb-16"
-        >
-          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900">
-            What We Stand For
-          </h2>
-        </motion.div>
+      {/* SECTION 3 - Mission & Vision */}
+      <section className="w-full py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div 
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            className="grid grid-cols-1 md:grid-cols-2 gap-8"
+          >
+            {/* Mission Card */}
+            <motion.div variants={itemVariants} className="bg-rose-50/50 border border-rose-100 p-10 rounded-3xl hover:border-[#E8363A] transition-colors duration-300">
+              <div className="w-14 h-14 bg-white rounded-2xl border border-gray-200 flex items-center justify-center mb-8">
+                <Target className="w-7 h-7 text-[#E8363A]" />
+              </div>
+              <h3 className="text-3xl font-bold text-gray-900 mb-6">Our Mission</h3>
+              <p className="text-gray-600 text-lg leading-relaxed font-medium">
+                To eliminate operational fragmentation in modern businesses by delivering a unified, intelligent platform that connects people, processes, and data - all built on scalable cloud infrastructure.
+              </p>
+            </motion.div>
 
-        <motion.div 
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6"
-        >
-          {/* Card 1 */}
-          <motion.div variants={fadeUpVariant} className="border border-gray-200 bg-white rounded-2xl p-8 hover:border-[#E8363A] transition-colors">
-            <div className="w-12 h-12 bg-rose-50 border border-rose-100 rounded-full flex items-center justify-center mb-6">
-              <Eye className="w-6 h-6 text-[#E8363A]" />
-            </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-3">Clarity</h3>
-            <p className="text-gray-600 leading-relaxed text-sm">
-              Technology that is understandable, not just impressive. We translate complex software architectures into clear, transparent roadmaps so you always know what is being built.
-            </p>
+            {/* Vision Card */}
+            <motion.div variants={itemVariants} className="bg-gray-50 border border-gray-200 p-10 rounded-3xl hover:border-gray-300 transition-colors duration-300">
+              <div className="w-14 h-14 bg-white rounded-2xl border border-gray-200 flex items-center justify-center mb-8">
+                <Lightbulb className="w-7 h-7 text-gray-700" />
+              </div>
+              <h3 className="text-3xl font-bold text-gray-900 mb-6">Our Vision</h3>
+              <p className="text-gray-600 text-lg leading-relaxed font-medium">
+                To become the operational backbone for businesses of every size - a single intelligent platform on which teams can build, manage, and scale their entire operation without friction.
+              </p>
+            </motion.div>
           </motion.div>
-
-          {/* Card 2 */}
-          <motion.div variants={fadeUpVariant} className="border border-gray-200 bg-white rounded-2xl p-8 hover:border-[#E8363A] transition-colors">
-            <div className="w-12 h-12 bg-rose-50 border border-rose-100 rounded-full flex items-center justify-center mb-6">
-              <ShieldCheck className="w-6 h-6 text-[#E8363A]" />
-            </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-3">Accountability</h3>
-            <p className="text-gray-600 leading-relaxed text-sm">
-              A team that owns outcomes, not just deliverables. We are designing our processes to ensure that the systems we engineer drive measurable, real-world success for your operations.
-            </p>
-          </motion.div>
-
-          {/* Card 3 */}
-          <motion.div variants={fadeUpVariant} className="border border-gray-200 bg-white rounded-2xl p-8 hover:border-[#E8363A] transition-colors">
-            <div className="w-12 h-12 bg-rose-50 border border-rose-100 rounded-full flex items-center justify-center mb-6">
-              <Rocket className="w-6 h-6 text-[#E8363A]" />
-            </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-3">Ambition</h3>
-            <p className="text-gray-600 leading-relaxed text-sm">
-              Building for where businesses are going, not where they are. Our infrastructure is being actively designed to scale seamlessly alongside your most aggressive growth targets.
-            </p>
-          </motion.div>
-        </motion.div>
+        </div>
       </section>
 
-      {/* SECTION 4: Company Facts (Honest Data) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div 
-          initial="hidden" 
-          whileInView="visible" 
-          viewport={{ once: true }}
-          variants={fadeUpVariant}
-          className="relative bg-gray-900 rounded-[3rem] overflow-hidden flex flex-col lg:flex-row"
-        >
-          {/* Subtle Matte Texture for Dark Card */}
-          <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none"></div>
-
-          {/* Content Side */}
-          <div className="flex-1 p-10 md:p-16 lg:p-20 z-10 flex flex-col justify-center">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-10 tracking-tight">
-              Company Facts
+      {/* SECTION 4 - What We Believe */}
+      <section className="w-full py-24 bg-gray-50 border-y border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="text-sm font-bold text-[#E8363A] tracking-widest uppercase block mb-4">
+              Our Beliefs
+            </span>
+            <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 tracking-tight">
+              The Principles Behind Every Decision We Make.
             </h2>
-            
-            <ul className="space-y-8">
-              
-              
-              {/* Fact 2 */}
-              <li className="flex items-start gap-4">
-                <MapPin className="w-6 h-6 text-[#E8363A] shrink-0 mt-0.5" />
-                <div>
-                  <span className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Registered Address</span>
-                  <span className="text-lg font-medium text-white leading-relaxed">
-                    502 Neptune Edge, Sarabhai Marg Village,<br />
-                    Racecourse, Vadodara, Gujarat 390007
-                  </span>
-                </div>
-              </li>
-
-              {/* Fact 3 */}
-              <li className="flex items-start gap-4">
-                <Briefcase className="w-6 h-6 text-[#E8363A] shrink-0 mt-0.5" />
-                <div>
-                  <span className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Activity</span>
-                  <span className="text-lg font-medium text-white">IT Services</span>
-                </div>
-              </li>
-
-              {/* Fact 4 */}
-              <li className="flex items-start gap-4">
-                <Activity className="w-6 h-6 text-[#E8363A] shrink-0 mt-0.5" />
-                <div>
-                  <span className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Status</span>
-                  <span className="inline-flex items-center gap-2 px-3 py-1 mt-1 rounded-full bg-[#E8363A]/10 border border-[#E8363A]/20 text-[#E8363A] text-sm font-semibold">
-                    <span className="w-2 h-2 rounded-full bg-[#E8363A] animate-pulse"></span>
-                    Actively building - pre-launch phase
-                  </span>
-                </div>
-              </li>
-            </ul>
           </div>
 
-          {/* Image Side */}
-          <div className="flex-1 relative min-h-[300px] lg:min-h-full">
-            {/* Gradient overlay to blend image into the dark card */}
-            <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-gray-900 to-transparent z-10"></div>
-            <img 
-              src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1000&auto=format&fit=crop" 
-              alt="AIDANTECH Team Planning" 
-              className="absolute inset-0 w-full h-full object-cover grayscale-[30%] opacity-80 z-0"
-            />
-          </div>
-        </motion.div>
+          <motion.div 
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            {[
+              "Software should reduce complexity, not add to it.",
+              "Every business deserves enterprise-grade operational infrastructure - regardless of size.",
+              "AI should be embedded into workflows, not bolted on as a separate product.",
+              "Cloud infrastructure is the foundation of scalable, reliable, and globally accessible software.",
+              "The best tools are the ones teams actually want to use."
+            ].map((belief, idx) => (
+              <motion.div 
+                key={idx}
+                variants={itemVariants}
+                className={`bg-white border border-gray-200 rounded-2xl p-8 flex flex-col items-start ${idx >= 3 ? 'lg:col-span-1.5' : ''}`}
+              >
+                <div className="text-[#E8363A] mb-4 bg-red-50 p-3 rounded-xl">
+                  <CheckCircle2 className="w-6 h-6" />
+                </div>
+                <h4 className="text-lg font-bold text-gray-900 leading-snug">{belief}</h4>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* SECTION 5 - Team */}
+      <section className="w-full py-24 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span className="text-sm font-bold text-[#E8363A] tracking-widest uppercase block mb-4">
+            The Team
+          </span>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight mb-8">
+            A Focused Team of Engineers and Product Builders.
+          </h2>
+          
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-lg md:text-xl text-gray-600 font-medium leading-relaxed mb-12 max-w-3xl mx-auto"
+          >
+            AIDANTECH is being built by engineers and product thinkers with hands-on experience designing automation systems, AI integrations, and scalable web applications. We are a lean, execution-driven team oriented around shipping, learning, and iterating quickly.
+          </motion.p>
+
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="flex flex-wrap justify-center gap-4"
+          >
+            <div className="bg-gray-50 border border-gray-200 px-6 py-3 rounded-xl text-sm font-bold text-gray-800 flex items-center gap-2">
+              <Server className="w-4 h-4 text-[#E8363A]" /> Full-Stack Engineering
+            </div>
+            <div className="bg-gray-50 border border-gray-200 px-6 py-3 rounded-xl text-sm font-bold text-gray-800 flex items-center gap-2">
+              <LayoutTemplate className="w-4 h-4 text-[#E8363A]" /> B2B Product Design
+            </div>
+            <div className="bg-gray-50 border border-gray-200 px-6 py-3 rounded-xl text-sm font-bold text-gray-800 flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-[#E8363A]" /> Cloud & AI Architecture
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+    
+
+      {/* SECTION 7 - CTA */}
+      <section className="w-full py-24 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="bg-rose-50/50 border border-rose-100 rounded-3xl p-10 md:p-16"
+          >
+            <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 mb-6 tracking-tight">
+              We Are Just Getting Started.
+            </h2>
+            <p className="text-gray-600 text-lg mb-10 font-medium">
+              Join our early access program and help shape the future of AIDAN.
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center gap-4">
+              <Link to="/early-access">
+                <button className="bg-[#E8363A] hover:bg-[#c92e31] text-white px-8 py-4 rounded-full font-bold transition-colors inline-flex items-center justify-center gap-2 w-full sm:w-auto">
+                  Apply for Early Access <ArrowUpRight className="w-5 h-5" />
+                </button>
+              </Link>
+              <Link to="/platform">
+                <button className="bg-white border border-gray-300 hover:bg-gray-50 text-gray-900 px-8 py-4 rounded-full font-bold transition-colors w-full sm:w-auto">
+                  Explore the Platform
+                </button>
+              </Link>
+            </div>
+          </motion.div>
+        </div>
       </section>
 
     </div>
   );
 };
 
-export default AboutUs;
+export default About;

@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 const LegalPage = () => {
   // Animation Variants for a simple, clean fade-in
@@ -91,7 +92,7 @@ const LegalPage = () => {
               Your Rights
             </h2>
             <p className="text-base md:text-lg text-gray-600 font-medium leading-relaxed">
-              You maintain control over your personal data. You have the right to request access to view the information we hold about you. Furthermore, you may request that we correct any inaccuracies or completely delete your data from our systems. To exercise these rights, please email us directly at contact@aidantechsolutions.in. We will review and respond to all such requests within 30 days.
+              You maintain control over your personal data. You have the right to request access to view the information we hold about you. Furthermore, you may request that we correct any inaccuracies or completely delete your data from our systems. To exercise these rights, please email us directly at contact@aidantechsol.in. We will review and respond to all such requests within 30 days.
             </p>
           </section>
 
@@ -141,7 +142,7 @@ const LegalPage = () => {
               Contact
             </h2>
             <p className="text-base md:text-lg text-gray-600 font-medium leading-relaxed">
-              For any data requests, privacy concerns, or legal queries regarding this page, please write to us at <a href="mailto:contact@aidantechsolutions.in" className="text-gray-900 font-bold hover:text-[#E8363A] transition-colors border-b border-transparent hover:border-[#E8363A]">contact@aidantechsolutions.in</a>.
+              For any data requests, privacy concerns, or legal queries regarding this page, please write to us at <div className="text-gray-900 font-bold hover:text-[#E8363A] transition-colors border-b border-transparent hover:border-[#E8363A]">contact@aidantechsol.in</div>.
             </p>
           </section>
 
